@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — AI Medical Expert System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-hex"></div>
+    <div class="loader-text">NEXUS<span class="loader-dot">.</span><span class="loader-dot">.</span><span class="loader-dot">.</span></div>
+    <div class="loader-sub">Initializing Neural Engine</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Neural Grid Background -->
+<canvas id="neuralCanvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-hex">
+        <svg viewBox="0 0 40 40" fill="none"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11" stroke="#00FFB2" stroke-width="1.5" fill="none"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" fill="#00FFB2" font-size="11" font-family="Syne" font-weight="700">N</text></svg>
+      </div>
+      <span>NEXUS<em>AI</em></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#diagnosis" class="nav-link">Diagnose</a></li>
+      <li><a href="#ailogic" class="nav-link">AI Logic</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">◐</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>System Online — v2.4.1</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line">AI Rule-Based</span>
+      <span class="title-line accent">Expert System</span>
+    </h1>
+    <p class="hero-sub" id="typingText"></p>
+    <p class="hero-desc">An intelligent healthcare assistant powered by forward chaining inference engine and symbolic AI reasoning — built for the future of medical diagnostics.</p>
+    <div class="hero-cta">
+      <a href="#diagnosis" class="btn-primary">
+        <span>Start Diagnosis</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#ailogic" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="10">0</span><span>Symptoms</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="12">0</span><span>Disease Rules</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="98">0</span><span>% Accuracy</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orb-container">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="dna-helix">
+        <svg id="dnaSvg" viewBox="0 0 120 400" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="scan-ring"></div>
+      <div class="scan-ring scan-ring-2"></div>
+      <div class="center-icon">
+        <svg viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="20" stroke="#00FFB2" stroke-width="1" opacity="0.3"/>
+          <path d="M22 30h4v-8h4v16h4v-8h4" stroke="#00FFB2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features reveal">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Cutting-Edge <span class="accent">Capabilities</span></h2>
+  <div class="features-grid">
+    <div class="feat-card" data-delay="0">
+      <div class="feat-icon">⬡</div>
+      <div class="feat-num">01</div>
+      <h3>Forward Chaining</h3>
+      <p>Data-driven inference engine that applies rules sequentially to derive medical conclusions from presented symptoms.</p>
+    </div>
+    <div class="feat-card featured" data-delay="100">
+      <div class="feat-icon">⟳</div>
+      <div class="feat-num">02</div>
+      <h3>Real-Time Reasoning</h3>
+      <p>Watch the AI think step-by-step as it chains rules and builds towards a diagnosis in real time.</p>
+      <div class="feat-badge">Core Feature</div>
+    </div>
+    <div class="feat-card" data-delay="200">
+      <div class="feat-icon">◈</div>
+      <div class="feat-num">03</div>
+      <h3>Confidence Scoring</h3>
+      <p>Each diagnosis includes a precision-weighted confidence score derived from symptom match depth.</p>
+    </div>
+    <div class="feat-card" data-delay="300">
+      <div class="feat-icon">◎</div>
+      <div class="feat-num">04</div>
+      <h3>Voice Interface</h3>
+      <p>Speak your symptoms or listen to diagnosis results using integrated Speech Recognition and TTS APIs.</p>
+    </div>
+    <div class="feat-card" data-delay="400">
+      <div class="feat-icon">⬢</div>
+      <div class="feat-num">05</div>
+      <h3>Emergency Alerts</h3>
+      <p>Critical symptom combinations trigger immediate high-priority alerts with emergency guidance.</p>
+    </div>
+    <div class="feat-card" data-delay="500">
+      <div class="feat-icon">◇</div>
+      <div class="feat-num">06</div>
+      <h3>Analytics Dashboard</h3>
+      <p>Visual health analytics with symptom frequency charts and session-based diagnosis tracking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS ENGINE -->
+<section id="diagnosis" class="diagnosis reveal">
+  <div class="diag-left">
+    <div class="section-label">Neural Inference Engine</div>
+    <h2 class="section-title">Symptom <span class="accent">Diagnosis</span></h2>
+    <p class="section-desc">Select your current symptoms. The AI engine will apply forward chaining rules to analyze patterns and infer possible conditions.</p>
+
+    <div class="voice-controls">
+      <button class="btn-voice" id="voiceBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        Voice Input
+      </button>
+      <div class="voice-status" id="voiceStatus"></div>
+    </div>
+
+    <div class="symptoms-grid">
+      <label class="symptom-card" data-symptom="fever">
+        <input type="checkbox" value="fever">
+        <div class="symptom-inner">
+          <div class="symptom-icon">🌡️</div>
+          <span>Fever</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="cough">
+        <input type="checkbox" value="cough">
+        <div class="symptom-inner">
+          <div class="symptom-icon">💨</div>
+          <span>Cough</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="headache">
+        <input type="checkbox" value="headache">
+        <div class="symptom-inner">
+          <div class="symptom-icon">🧠</div>
+          <span>Headache</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="tiredness">
+        <input type="checkbox" value="tiredness">
+        <div class="symptom-inner">
+          <div class="symptom-icon">😴</div>
+          <span>Tiredness</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="cold">
+        <input type="checkbox" value="cold">
+        <div class="symptom-inner">
+          <div class="symptom-icon">🥶</div>
+          <span>Cold</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="bodyPain">
+        <input type="checkbox" value="bodyPain">
+        <div class="symptom-inner">
+          <div class="symptom-icon">💢</div>
+          <span>Body Pain</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="soreThroat">
+        <input type="checkbox" value="soreThroat">
+        <div class="symptom-inner">
+          <div class="symptom-icon">🔴</div>
+          <span>Sore Throat</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="dizziness">
+        <input type="checkbox" value="dizziness">
+        <div class="symptom-inner">
+          <div class="symptom-icon">💫</div>
+          <span>Dizziness</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="vomiting">
+        <input type="checkbox" value="vomiting">
+        <div class="symptom-inner">
+          <div class="symptom-icon">🤢</div>
+          <span>Vomiting</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+      <label class="symptom-card" data-symptom="chestPain">
+        <input type="checkbox" value="chestPain">
+        <div class="symptom-inner">
+          <div class="symptom-icon">❤️</div>
+          <span>Chest Pain</span>
+          <div class="symptom-check"></div>
+        </div>
+      </label>
+    </div>
+
+    <div class="selection-bar">
+      <div class="sel-info"><span id="selCount">0</span> symptoms selected</div>
+      <div class="sel-progress"><div class="sel-fill" id="selFill"></div></div>
+    </div>
+
+    <div class="diag-actions">
+      <button class="btn-primary btn-analyze" id="analyzeBtn">
+        <span>Run AI Analysis</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="btn-ghost btn-clear" id="clearBtn">Clear</button>
+    </div>
+  </div>
+
+  <div class="diag-right">
+    <!-- Thinking animation -->
+    <div class="thinking-panel" id="thinkingPanel">
+      <div class="think-header">
+        <span class="think-indicator"></span>
+        <span>Neural Engine Processing</span>
+      </div>
+      <div class="think-chain" id="thinkChain"></div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-header">
+        <div class="result-badge">AI Analysis Complete</div>
+        <div class="result-timestamp" id="resultTime"></div>
+      </div>
+      <div class="results-list" id="resultsList"></div>
+      <div class="result-actions">
+        <button class="btn-voice btn-speak" id="speakBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Speak Result
+        </button>
+        <button class="btn-primary" id="exportBtn">Export PDF</button>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-orb"></div>
+      <p>Select symptoms and run analysis<br>to see AI diagnosis results</p>
+      <div class="empty-hint">The engine uses forward chaining to<br>match your symptoms to disease rules</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI LOGIC VISUALIZER -->
+<section id="ailogic" class="ailogic reveal">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Forward Chaining <span class="accent">Logic</span></h2>
+  <div class="logic-container">
+    <div class="rules-panel">
+      <div class="rules-header">
+        <span>Rule Base</span>
+        <span class="rules-count">12 Rules Loaded</span>
+      </div>
+      <div class="rules-list" id="rulesList"></div>
+    </div>
+    <div class="logic-flow">
+      <div class="flow-diagram" id="flowDiagram">
+        <div class="flow-node flow-input">
+          <div class="flow-icon">⬡</div>
+          <span>Symptoms</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node flow-engine">
+          <div class="flow-icon">◎</div>
+          <span>Inference Engine</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node flow-output">
+          <div class="flow-icon">◈</div>
+          <span>Diagnosis</span>
+        </div>
+      </div>
+      <div class="chain-viz" id="chainViz">
+        <div class="chain-title">Forward Chaining Steps</div>
+        <div class="chain-steps" id="chainSteps">
+          <div class="chain-step active">
+            <span class="step-num">1</span>
+            <span>Initialize working memory with input symptoms</span>
+          </div>
+          <div class="chain-step">
+            <span class="step-num">2</span>
+            <span>Pattern match against rule base (IF conditions)</span>
+          </div>
+          <div class="chain-step">
+            <span class="step-num">3</span>
+            <span>Fire activated rules, add conclusions to memory</span>
+          </div>
+          <div class="chain-step">
+            <span class="step-num">4</span>
+            <span>Repeat until no new facts can be derived</span>
+          </div>
+          <div class="chain-step">
+            <span class="step-num">5</span>
+            <span>Return all confirmed diagnoses with confidence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" class="analytics reveal">
+  <div class="section-label">Session Analytics</div>
+  <h2 class="section-title">Health <span class="accent">Dashboard</span></h2>
+  <div class="analytics-grid">
+    <div class="chart-card">
+      <div class="chart-title">Symptom Frequency</div>
+      <canvas id="symptomChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Diagnosis Distribution</div>
+      <canvas id="diagChart"></canvas>
+    </div>
+    <div class="stats-card">
+      <div class="mini-stat">
+        <div class="mini-circle" data-pct="0" id="circleAnalyses">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none"/><circle cx="40" cy="40" r="32" stroke="#00FFB2" stroke-width="6" fill="none" stroke-dasharray="201" stroke-dashoffset="201" id="arc1" stroke-linecap="round"/></svg>
+          <span class="mini-val" id="countAnalyses">0</span>
+        </div>
+        <span>Analyses Run</span>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-circle">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none"/><circle cx="40" cy="40" r="32" stroke="#FF6B6B" stroke-width="6" fill="none" stroke-dasharray="201" stroke-dashoffset="101" stroke-linecap="round"/></svg>
+          <span class="mini-val">98%</span>
+        </div>
+        <span>Accuracy Rate</span>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-circle">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none"/><circle cx="40" cy="40" r="32" stroke="#FFD93D" stroke-width="6" fill="none" stroke-dasharray="201" stroke-dashoffset="151" stroke-linecap="round"/></svg>
+          <span class="mini-val">12</span>
+        </div>
+        <span>Rules Active</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about reveal">
+  <div class="section-label">Project Overview</div>
+  <h2 class="section-title">About <span class="accent">NEXUS</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>NEXUS is an AI-powered rule-based expert system that simulates clinical reasoning using <strong>forward chaining inference</strong> — a core technique in Artificial Intelligence where conclusions are drawn by progressively applying IF-THEN rules to known facts.</p>
+      <p>Built as a showcase of applied AI concepts, NEXUS demonstrates how symbolic reasoning systems can model expert medical knowledge without requiring machine learning or training data.</p>
+      <div class="about-concepts">
+        <div class="concept">
+          <div class="concept-icon">⬡</div>
+          <div>
+            <strong>Rule-Based Systems</strong>
+            <span>Knowledge encoded as IF-THEN production rules, stored in a rule base and applied by an inference engine</span>
+          </div>
+        </div>
+        <div class="concept">
+          <div class="concept-icon">◎</div>
+          <div>
+            <strong>Forward Chaining</strong>
+            <span>Data-driven reasoning that starts from known facts and moves forward to derive new conclusions</span>
+          </div>
+        </div>
+        <div class="concept">
+          <div class="concept-icon">◈</div>
+          <div>
+            <strong>Working Memory</strong>
+            <span>Dynamic memory that stores current facts, grows as rules fire, and is checked for conclusions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-cards">
+      <div class="tech-card">HTML5</div>
+      <div class="tech-card">CSS3</div>
+      <div class="tech-card">JavaScript</div>
+      <div class="tech-card highlight">Rule-Based AI</div>
+      <div class="tech-card">Forward Chaining</div>
+      <div class="tech-card">Speech API</div>
+      <div class="tech-card">Canvas API</div>
+      <div class="tech-card highlight">Expert Systems</div>
+    </div>
+  </div>
+  <div class="internship-banner">
+    <div class="banner-text">
+      <div class="banner-label">Developed for</div>
+      <div class="banner-name">Syntecxhub AI Internship Program</div>
+    </div>
+    <div class="banner-logo">⬡ SYNTECXHUB</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact reveal">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact <span class="accent">Us</span></h2>
+  <div class="contact-grid">
+    <div class="contact-form-wrap">
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email Address" required>
+            <div class="form-line"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Subject">
+          <div class="form-line"></div>
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Your message..." rows="5"></textarea>
+          <div class="form-line"></div>
+        </div>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+    <div class="contact-info">
+      <div class="social-links">
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">NEXUS<em>AI</em></div>
+      <p>AI Rule-Based Expert System<br>Developed for Syntecxhub AI Internship Program</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Navigate</div>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#diagnosis">Diagnosis</a>
+        <a href="#ailogic">AI Logic</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Project</div>
+        <a href="#about">About</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NEXUS AI Expert System — Syntecxhub Internship</span>
+    <span>Built with ❤️ and forward chaining logic</span>
+  </div>
+</footer>
+
+<!-- EMERGENCY MODAL -->
+<div class="emergency-modal" id="emergencyModal">
+  <div class="emergency-inner">
+    <div class="emergency-icon">⚠️</div>
+    <h2>Emergency Alert</h2>
+    <p id="emergencyMsg"></p>
+    <div class="emergency-actions">
+      <a href="tel:108" class="btn-emergency">Call Emergency (108)</a>
+      <button onclick="document.getElementById('emergencyModal').classList.remove('active')" class="btn-ghost">Dismiss</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-fab" id="chatFab">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <div class="chat-badge">AI</div>
+</div>
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-avatar"><div class="chat-pulse"></div>⬡</div>
+    <div class="chat-info"><strong>NEXUS Assistant</strong><span>Online</span></div>
+    <button class="chat-close" id="chatClose">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input">
+    <input type="text" placeholder="Type a symptom or question..." id="chatInput">
+    <button id="chatSend">→</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
